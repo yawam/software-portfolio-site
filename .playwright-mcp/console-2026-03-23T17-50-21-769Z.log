@@ -1,0 +1,364 @@
+[      31ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/api/auth/session:0
+[      33ms] [ERROR] [next-auth][error][CLIENT_FETCH_ERROR] 
+https://next-auth.js.org/errors#client_fetch_error Unexpected token '<', "<!DOCTYPE "... is not valid JSON {error: Object, url: /api/auth/session, message: Unexpected token '<', "<!DOCTYPE "... is not valid JSON} @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/app-index.js:32
+[     390ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/api/auth/session:0
+[     392ms] [ERROR] [next-auth][error][CLIENT_FETCH_ERROR] 
+https://next-auth.js.org/errors#client_fetch_error Failed to fetch {error: Object, url: /api/auth/session, message: Failed to fetch} @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/app-index.js:32
+[     582ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/image?url=%2Fgithub-mark-white.png&w=256&q=75:0
+[     583ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/image?url=%2FLI-In-Bug.png&w=256&q=75:0
+[     670ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/image?url=https%3A%2F%2Faxl8uyhwd5.ufs.sh%2Ff%2F7dF6fxvLS6wZw9WZ7SJ8nOBZapVftxEoKTACvXqeNHbLjIrJ&w=1920&q=75:0
+[     670ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/image?url=https%3A%2F%2Futfs.io%2Ff%2Ff0469d7c-1504-41e4-be77-304fffc37bfb-5qlfk6.png&w=1920&q=75:0
+[     803ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/image?url=https%3A%2F%2Faxl8uyhwd5.ufs.sh%2Ff%2F7dF6fxvLS6wZ0PtmrNSXqOiahMfzCpxbw1QBgN2dY7mVrs0l&w=1920&q=75:0
+[     803ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/image?url=https%3A%2F%2Faxl8uyhwd5.ufs.sh%2Ff%2F7dF6fxvLS6wZ65fxGJOr3lbKi0DWTZNp1IQzRwxuPoO2UFgL&w=1920&q=75:0
+[     918ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/image?url=https%3A%2F%2Futfs.io%2Ff%2F3dac2974-a161-4701-8e66-dac99c86a828-mp28yr.png&w=1920&q=75:0
+[     918ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/image?url=https%3A%2F%2Futfs.io%2Ff%2Ff3d79570-72fb-4dcd-8c7c-453510fc9c17-q2hon4.png&w=1920&q=75:0
+[     919ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/image?url=https%3A%2F%2Futfs.io%2Ff%2Ff0276cc0-1b38-4db6-a2f5-98f651e0e4c3-bhjdtr.png&w=1920&q=75:0
+[    1034ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/image?url=https%3A%2F%2Futfs.io%2Ff%2Ffff40f2c-fc20-4c89-94fb-a4192e7512f7-ibec8w.webp&w=1920&q=75:0
+[    1034ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/image?url=https%3A%2F%2Futfs.io%2Ff%2Fbba1915f-4cd2-4e1b-a979-2d93f4559671-wf79eu.png&w=1920&q=75:0
+[    1034ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/image?url=https%3A%2F%2Faxl8uyhwd5.ufs.sh%2Ff%2F7dF6fxvLS6wZlqaLc5Ak0Q9EUqhDuix7O25SMdpCnayNmABv&w=1920&q=75:0
+[    1999ms] [WARNING] Image with src "https://axl8uyhwd5.ufs.sh/f/7dF6fxvLS6wZw9WZ7SJ8nOBZapVftxEoKTACvXqeNHbLjIrJ" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/utils/warn-once.js:15
+[    1999ms] [WARNING] Image with src "https://utfs.io/f/f0469d7c-1504-41e4-be77-304fffc37bfb-5qlfk6.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/utils/warn-once.js:15
+[    1999ms] [WARNING] Image with src "https://axl8uyhwd5.ufs.sh/f/7dF6fxvLS6wZ0PtmrNSXqOiahMfzCpxbw1QBgN2dY7mVrs0l" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/utils/warn-once.js:15
+[    2000ms] [WARNING] Image with src "https://axl8uyhwd5.ufs.sh/f/7dF6fxvLS6wZ65fxGJOr3lbKi0DWTZNp1IQzRwxuPoO2UFgL" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/utils/warn-once.js:15
+[    2000ms] [WARNING] Image with src "https://utfs.io/f/3dac2974-a161-4701-8e66-dac99c86a828-mp28yr.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/utils/warn-once.js:15
+[    2000ms] [WARNING] Image with src "https://utfs.io/f/f3d79570-72fb-4dcd-8c7c-453510fc9c17-q2hon4.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/utils/warn-once.js:15
+[    2000ms] [WARNING] Image with src "https://utfs.io/f/f0276cc0-1b38-4db6-a2f5-98f651e0e4c3-bhjdtr.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/utils/warn-once.js:15
+[    2000ms] [WARNING] Image with src "https://utfs.io/f/fff40f2c-fc20-4c89-94fb-a4192e7512f7-ibec8w.webp" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/utils/warn-once.js:15
+[    2000ms] [WARNING] Image with src "https://utfs.io/f/bba1915f-4cd2-4e1b-a979-2d93f4559671-wf79eu.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/utils/warn-once.js:15
+[    2001ms] [WARNING] Image with src "https://axl8uyhwd5.ufs.sh/f/7dF6fxvLS6wZlqaLc5Ak0Q9EUqhDuix7O25SMdpCnayNmABv" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/utils/warn-once.js:15
+[    2021ms] Error: Dynamic server usage: Route / couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at trackDynamicDataAccessed (webpack-internal:///(rsc)/./node_modules/next/dist/server/app-render/dynamic-rendering.js:117:25)
+    at headers (webpack-internal:///(rsc)/./node_modules/next/dist/client/components/headers.js:40:60)
+    at getServerSession (webpack-internal:///(rsc)/./node_modules/next-auth/next/index.js:113:41)
+    at RecommendationsSection (webpack-internal:///(rsc)/./src/components/RecommendationsSection.tsx:27:86)
+[    2032ms] Error: Dynamic server usage: Route / couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at trackDynamicDataAccessed (webpack-internal:///(rsc)/./node_modules/next/dist/server/app-render/dynamic-rendering.js:117:25)
+    at headers (webpack-internal:///(rsc)/./node_modules/next/dist/client/components/headers.js:40:60)
+    at getServerSession (webpack-internal:///(rsc)/./node_modules/next-auth/next/index.js:113:41)
+    at RecommendationsSection (webpack-internal:///(rsc)/./src/components/RecommendationsSection.tsx:27:86)
+[    2033ms] Error: Dynamic server usage: Route / couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at trackDynamicDataAccessed (webpack-internal:///(rsc)/./node_modules/next/dist/server/app-render/dynamic-rendering.js:117:25)
+    at headers (webpack-internal:///(rsc)/./node_modules/next/dist/client/components/headers.js:40:60)
+    at getServerSession (webpack-internal:///(rsc)/./node_modules/next-auth/next/index.js:113:41)
+    at RecommendationsSection (webpack-internal:///(rsc)/./src/components/RecommendationsSection.tsx:27:86)
+[    2034ms] Error: Dynamic server usage: Route / couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at trackDynamicDataAccessed (webpack-internal:///(rsc)/./node_modules/next/dist/server/app-render/dynamic-rendering.js:117:25)
+    at headers (webpack-internal:///(rsc)/./node_modules/next/dist/client/components/headers.js:40:60)
+    at getServerSession (webpack-internal:///(rsc)/./node_modules/next-auth/next/index.js:113:41)
+    at RecommendationsSection (webpack-internal:///(rsc)/./src/components/RecommendationsSection.tsx:27:86)
+[    2034ms] Error: Dynamic server usage: Route / couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at trackDynamicDataAccessed (webpack-internal:///(rsc)/./node_modules/next/dist/server/app-render/dynamic-rendering.js:117:25)
+    at headers (webpack-internal:///(rsc)/./node_modules/next/dist/client/components/headers.js:40:60)
+    at getServerSession (webpack-internal:///(rsc)/./node_modules/next-auth/next/index.js:113:41)
+    at RecommendationsSection (webpack-internal:///(rsc)/./src/components/RecommendationsSection.tsx:27:86)
+[    2038ms] Error: Dynamic server usage: Route / couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at trackDynamicDataAccessed (webpack-internal:///(rsc)/./node_modules/next/dist/server/app-render/dynamic-rendering.js:117:25)
+    at headers (webpack-internal:///(rsc)/./node_modules/next/dist/client/components/headers.js:40:60)
+    at getServerSession (webpack-internal:///(rsc)/./node_modules/next-auth/next/index.js:113:41)
+    at RecommendationsSection (webpack-internal:///(rsc)/./src/components/RecommendationsSection.tsx:27:86)
+[    2039ms] Error: Dynamic server usage: Route / couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at trackDynamicDataAccessed (webpack-internal:///(rsc)/./node_modules/next/dist/server/app-render/dynamic-rendering.js:117:25)
+    at headers (webpack-internal:///(rsc)/./node_modules/next/dist/client/components/headers.js:40:60)
+    at getServerSession (webpack-internal:///(rsc)/./node_modules/next-auth/next/index.js:113:41)
+    at RecommendationsSection (webpack-internal:///(rsc)/./src/components/RecommendationsSection.tsx:27:86)
+[    2040ms] Error: Dynamic server usage: Route / couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at trackDynamicDataAccessed (webpack-internal:///(rsc)/./node_modules/next/dist/server/app-render/dynamic-rendering.js:117:25)
+    at headers (webpack-internal:///(rsc)/./node_modules/next/dist/client/components/headers.js:40:60)
+    at getServerSession (webpack-internal:///(rsc)/./node_modules/next-auth/next/index.js:113:41)
+    at RecommendationsSection (webpack-internal:///(rsc)/./src/components/RecommendationsSection.tsx:27:86)
+[    2040ms] Error: Dynamic server usage: Route / couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at trackDynamicDataAccessed (webpack-internal:///(rsc)/./node_modules/next/dist/server/app-render/dynamic-rendering.js:117:25)
+    at headers (webpack-internal:///(rsc)/./node_modules/next/dist/client/components/headers.js:40:60)
+    at getServerSession (webpack-internal:///(rsc)/./node_modules/next-auth/next/index.js:113:41)
+    at RecommendationsSection (webpack-internal:///(rsc)/./src/components/RecommendationsSection.tsx:27:86)
+[    2042ms] Error: Dynamic server usage: Route / couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at trackDynamicDataAccessed (webpack-internal:///(rsc)/./node_modules/next/dist/server/app-render/dynamic-rendering.js:117:25)
+    at headers (webpack-internal:///(rsc)/./node_modules/next/dist/client/components/headers.js:40:60)
+    at getServerSession (webpack-internal:///(rsc)/./node_modules/next-auth/next/index.js:113:41)
+    at RecommendationsSection (webpack-internal:///(rsc)/./src/components/RecommendationsSection.tsx:27:86)
+[    2046ms] [ERROR] The above error occurred in the <NotFoundErrorBoundary> component:
+
+    at Suspense
+    at Home (Server)
+    at Home (Server)
+    at InnerLayoutRouter (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/layout-router.js:243:11)
+    at RedirectErrorBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/redirect-boundary.js:74:9)
+    at RedirectBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/redirect-boundary.js:82:11)
+    at NotFoundErrorBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/not-found-boundary.js:76:9)
+    at NotFoundBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/not-found-boundary.js:84:11)
+    at LoadingBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/layout-router.js:349:11)
+    at ErrorBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/error-boundary.js:160:11)
+    at InnerScrollAndFocusHandler (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/layout-router.js:153:9)
+    at ScrollAndFocusHandler (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/layout-router.js:228:11)
+    at RenderFromTemplateContext (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/render-from-template-context.js:16:44)
+    at OuterLayoutRouter (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/layout-router.js:370:11)
+    at SessionProvider (webpack-internal:///(app-pages-browser)/./node_modules/next-auth/react/index.js:365:24)
+    at AuthProvider (webpack-internal:///(app-pages-browser)/./src/components/AuthProvider.tsx:13:11)
+    at main
+    at body
+    at html
+    at RootLayout (Server)
+    at RedirectErrorBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/redirect-boundary.js:74:9)
+    at RedirectBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/redirect-boundary.js:82:11)
+    at NotFoundErrorBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/not-found-boundary.js:76:9)
+    at NotFoundBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/not-found-boundary.js:84:11)
+    at DevRootNotFoundBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/dev-root-not-found-boundary.js:33:11)
+    at ReactDevOverlay (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/react-dev-overlay/app/ReactDevOverlay.js:87:9)
+    at HotReload (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/react-dev-overlay/app/hot-reloader-client.js:321:11)
+    at Router (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/app-router.js:207:11)
+    at ErrorBoundaryHandler (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/error-boundary.js:113:9)
+    at ErrorBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/error-boundary.js:160:11)
+    at AppRouter (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/app-router.js:585:13)
+    at ServerRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/app-index.js:112:27)
+    at Root (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/app-index.js:117:11)
+
+React will try to recreate this component tree from scratch using the error boundary you provided, ReactDevOverlay. @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/app-index.js:32
+[    2118ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/api/auth/session:0
+[    2121ms] [ERROR] [next-auth][error][CLIENT_FETCH_ERROR] 
+https://next-auth.js.org/errors#client_fetch_error Unexpected token '<', "<!DOCTYPE "... is not valid JSON {error: Object, url: /api/auth/session, message: Unexpected token '<', "<!DOCTYPE "... is not valid JSON} @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/app-index.js:32
+[    2281ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/api/auth/session:0
+[    2281ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/api/auth/_log:0
+[    2288ms] [ERROR] [next-auth][error][CLIENT_FETCH_ERROR] 
+https://next-auth.js.org/errors#client_fetch_error Unexpected token '<', "<!DOCTYPE "... is not valid JSON {error: Object, url: /api/auth/session, message: Unexpected token '<', "<!DOCTYPE "... is not valid JSON} @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/app-index.js:32
+[    2616ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/api/auth/_log:0
+[   57708ms] [WARNING] [Fast Refresh] performing full reload because your application had an unrecoverable error @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/react-dev-overlay/app/hot-reloader-client.js:114
+[   59187ms] [WARNING] [Fast Refresh] performing full reload because your application had an unrecoverable error @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/react-dev-overlay/app/hot-reloader-client.js:114
+[   59936ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/image?url=%2Fgithub-mark-white.png&w=256&q=75:0
+[   59936ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/image?url=%2FLI-In-Bug.png&w=256&q=75:0
+[   59995ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/image?url=https%3A%2F%2Faxl8uyhwd5.ufs.sh%2Ff%2F7dF6fxvLS6wZw9WZ7SJ8nOBZapVftxEoKTACvXqeNHbLjIrJ&w=1920&q=75:0
+[   59996ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/image?url=https%3A%2F%2Futfs.io%2Ff%2Ff0469d7c-1504-41e4-be77-304fffc37bfb-5qlfk6.png&w=1920&q=75:0
+[   59996ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/image?url=https%3A%2F%2Faxl8uyhwd5.ufs.sh%2Ff%2F7dF6fxvLS6wZ0PtmrNSXqOiahMfzCpxbw1QBgN2dY7mVrs0l&w=1920&q=75:0
+[   60050ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/image?url=https%3A%2F%2Faxl8uyhwd5.ufs.sh%2Ff%2F7dF6fxvLS6wZ65fxGJOr3lbKi0DWTZNp1IQzRwxuPoO2UFgL&w=1920&q=75:0
+[   60051ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/image?url=https%3A%2F%2Futfs.io%2Ff%2F3dac2974-a161-4701-8e66-dac99c86a828-mp28yr.png&w=1920&q=75:0
+[   60052ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/image?url=https%3A%2F%2Futfs.io%2Ff%2Ff3d79570-72fb-4dcd-8c7c-453510fc9c17-q2hon4.png&w=1920&q=75:0
+[   60112ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/image?url=https%3A%2F%2Futfs.io%2Ff%2Ff0276cc0-1b38-4db6-a2f5-98f651e0e4c3-bhjdtr.png&w=1920&q=75:0
+[   60112ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/image?url=https%3A%2F%2Futfs.io%2Ff%2Ffff40f2c-fc20-4c89-94fb-a4192e7512f7-ibec8w.webp&w=1920&q=75:0
+[   60112ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/image?url=https%3A%2F%2Futfs.io%2Ff%2Fbba1915f-4cd2-4e1b-a979-2d93f4559671-wf79eu.png&w=1920&q=75:0
+[   60148ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/image?url=https%3A%2F%2Faxl8uyhwd5.ufs.sh%2Ff%2F7dF6fxvLS6wZlqaLc5Ak0Q9EUqhDuix7O25SMdpCnayNmABv&w=1920&q=75:0
+[   60842ms] [WARNING] Image with src "https://axl8uyhwd5.ufs.sh/f/7dF6fxvLS6wZw9WZ7SJ8nOBZapVftxEoKTACvXqeNHbLjIrJ" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/utils/warn-once.js:15
+[   60843ms] [WARNING] Image with src "https://utfs.io/f/f0469d7c-1504-41e4-be77-304fffc37bfb-5qlfk6.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/utils/warn-once.js:15
+[   60843ms] [WARNING] Image with src "https://axl8uyhwd5.ufs.sh/f/7dF6fxvLS6wZ0PtmrNSXqOiahMfzCpxbw1QBgN2dY7mVrs0l" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/utils/warn-once.js:15
+[   60843ms] [WARNING] Image with src "https://axl8uyhwd5.ufs.sh/f/7dF6fxvLS6wZ65fxGJOr3lbKi0DWTZNp1IQzRwxuPoO2UFgL" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/utils/warn-once.js:15
+[   60843ms] [WARNING] Image with src "https://utfs.io/f/3dac2974-a161-4701-8e66-dac99c86a828-mp28yr.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/utils/warn-once.js:15
+[   60843ms] [WARNING] Image with src "https://utfs.io/f/f3d79570-72fb-4dcd-8c7c-453510fc9c17-q2hon4.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/utils/warn-once.js:15
+[   60843ms] [WARNING] Image with src "https://utfs.io/f/f0276cc0-1b38-4db6-a2f5-98f651e0e4c3-bhjdtr.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/utils/warn-once.js:15
+[   60843ms] [WARNING] Image with src "https://utfs.io/f/fff40f2c-fc20-4c89-94fb-a4192e7512f7-ibec8w.webp" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/utils/warn-once.js:15
+[   60843ms] [WARNING] Image with src "https://utfs.io/f/bba1915f-4cd2-4e1b-a979-2d93f4559671-wf79eu.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/utils/warn-once.js:15
+[   60843ms] [WARNING] Image with src "https://axl8uyhwd5.ufs.sh/f/7dF6fxvLS6wZlqaLc5Ak0Q9EUqhDuix7O25SMdpCnayNmABv" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/utils/warn-once.js:15
+[   60861ms] Error: Dynamic server usage: Route / couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at trackDynamicDataAccessed (webpack-internal:///(rsc)/./node_modules/next/dist/server/app-render/dynamic-rendering.js:117:25)
+    at headers (webpack-internal:///(rsc)/./node_modules/next/dist/client/components/headers.js:40:60)
+    at getServerSession (webpack-internal:///(rsc)/./node_modules/next-auth/next/index.js:113:41)
+    at RecommendationsSection (webpack-internal:///(rsc)/./src/components/RecommendationsSection.tsx:27:86)
+[   60869ms] Error: Dynamic server usage: Route / couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at trackDynamicDataAccessed (webpack-internal:///(rsc)/./node_modules/next/dist/server/app-render/dynamic-rendering.js:117:25)
+    at headers (webpack-internal:///(rsc)/./node_modules/next/dist/client/components/headers.js:40:60)
+    at getServerSession (webpack-internal:///(rsc)/./node_modules/next-auth/next/index.js:113:41)
+    at RecommendationsSection (webpack-internal:///(rsc)/./src/components/RecommendationsSection.tsx:27:86)
+[   60870ms] Error: Dynamic server usage: Route / couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at trackDynamicDataAccessed (webpack-internal:///(rsc)/./node_modules/next/dist/server/app-render/dynamic-rendering.js:117:25)
+    at headers (webpack-internal:///(rsc)/./node_modules/next/dist/client/components/headers.js:40:60)
+    at getServerSession (webpack-internal:///(rsc)/./node_modules/next-auth/next/index.js:113:41)
+    at RecommendationsSection (webpack-internal:///(rsc)/./src/components/RecommendationsSection.tsx:27:86)
+[   60871ms] Error: Dynamic server usage: Route / couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at trackDynamicDataAccessed (webpack-internal:///(rsc)/./node_modules/next/dist/server/app-render/dynamic-rendering.js:117:25)
+    at headers (webpack-internal:///(rsc)/./node_modules/next/dist/client/components/headers.js:40:60)
+    at getServerSession (webpack-internal:///(rsc)/./node_modules/next-auth/next/index.js:113:41)
+    at RecommendationsSection (webpack-internal:///(rsc)/./src/components/RecommendationsSection.tsx:27:86)
+[   60872ms] Error: Dynamic server usage: Route / couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at trackDynamicDataAccessed (webpack-internal:///(rsc)/./node_modules/next/dist/server/app-render/dynamic-rendering.js:117:25)
+    at headers (webpack-internal:///(rsc)/./node_modules/next/dist/client/components/headers.js:40:60)
+    at getServerSession (webpack-internal:///(rsc)/./node_modules/next-auth/next/index.js:113:41)
+    at RecommendationsSection (webpack-internal:///(rsc)/./src/components/RecommendationsSection.tsx:27:86)
+[   60874ms] Error: Dynamic server usage: Route / couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at trackDynamicDataAccessed (webpack-internal:///(rsc)/./node_modules/next/dist/server/app-render/dynamic-rendering.js:117:25)
+    at headers (webpack-internal:///(rsc)/./node_modules/next/dist/client/components/headers.js:40:60)
+    at getServerSession (webpack-internal:///(rsc)/./node_modules/next-auth/next/index.js:113:41)
+    at RecommendationsSection (webpack-internal:///(rsc)/./src/components/RecommendationsSection.tsx:27:86)
+[   60875ms] Error: Dynamic server usage: Route / couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at trackDynamicDataAccessed (webpack-internal:///(rsc)/./node_modules/next/dist/server/app-render/dynamic-rendering.js:117:25)
+    at headers (webpack-internal:///(rsc)/./node_modules/next/dist/client/components/headers.js:40:60)
+    at getServerSession (webpack-internal:///(rsc)/./node_modules/next-auth/next/index.js:113:41)
+    at RecommendationsSection (webpack-internal:///(rsc)/./src/components/RecommendationsSection.tsx:27:86)
+[   60876ms] Error: Dynamic server usage: Route / couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at trackDynamicDataAccessed (webpack-internal:///(rsc)/./node_modules/next/dist/server/app-render/dynamic-rendering.js:117:25)
+    at headers (webpack-internal:///(rsc)/./node_modules/next/dist/client/components/headers.js:40:60)
+    at getServerSession (webpack-internal:///(rsc)/./node_modules/next-auth/next/index.js:113:41)
+    at RecommendationsSection (webpack-internal:///(rsc)/./src/components/RecommendationsSection.tsx:27:86)
+[   60876ms] Error: Dynamic server usage: Route / couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at trackDynamicDataAccessed (webpack-internal:///(rsc)/./node_modules/next/dist/server/app-render/dynamic-rendering.js:117:25)
+    at headers (webpack-internal:///(rsc)/./node_modules/next/dist/client/components/headers.js:40:60)
+    at getServerSession (webpack-internal:///(rsc)/./node_modules/next-auth/next/index.js:113:41)
+    at RecommendationsSection (webpack-internal:///(rsc)/./src/components/RecommendationsSection.tsx:27:86)
+[   60877ms] Error: Dynamic server usage: Route / couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at trackDynamicDataAccessed (webpack-internal:///(rsc)/./node_modules/next/dist/server/app-render/dynamic-rendering.js:117:25)
+    at headers (webpack-internal:///(rsc)/./node_modules/next/dist/client/components/headers.js:40:60)
+    at getServerSession (webpack-internal:///(rsc)/./node_modules/next-auth/next/index.js:113:41)
+    at RecommendationsSection (webpack-internal:///(rsc)/./src/components/RecommendationsSection.tsx:27:86)
+[   60881ms] [ERROR] The above error occurred in the <NotFoundErrorBoundary> component:
+
+    at Suspense
+    at Home (Server)
+    at Home (Server)
+    at InnerLayoutRouter (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/layout-router.js:243:11)
+    at RedirectErrorBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/redirect-boundary.js:74:9)
+    at RedirectBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/redirect-boundary.js:82:11)
+    at NotFoundErrorBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/not-found-boundary.js:76:9)
+    at NotFoundBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/not-found-boundary.js:84:11)
+    at LoadingBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/layout-router.js:349:11)
+    at ErrorBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/error-boundary.js:160:11)
+    at InnerScrollAndFocusHandler (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/layout-router.js:153:9)
+    at ScrollAndFocusHandler (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/layout-router.js:228:11)
+    at RenderFromTemplateContext (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/render-from-template-context.js:16:44)
+    at OuterLayoutRouter (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/layout-router.js:370:11)
+    at SessionProvider (webpack-internal:///(app-pages-browser)/./node_modules/next-auth/react/index.js:365:24)
+    at AuthProvider (webpack-internal:///(app-pages-browser)/./src/components/AuthProvider.tsx:13:11)
+    at main
+    at body
+    at html
+    at RootLayout (Server)
+    at RedirectErrorBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/redirect-boundary.js:74:9)
+    at RedirectBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/redirect-boundary.js:82:11)
+    at NotFoundErrorBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/not-found-boundary.js:76:9)
+    at NotFoundBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/not-found-boundary.js:84:11)
+    at DevRootNotFoundBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/dev-root-not-found-boundary.js:33:11)
+    at ReactDevOverlay (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/react-dev-overlay/app/ReactDevOverlay.js:87:9)
+    at HotReload (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/react-dev-overlay/app/hot-reloader-client.js:321:11)
+    at Router (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/app-router.js:207:11)
+    at ErrorBoundaryHandler (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/error-boundary.js:113:9)
+    at ErrorBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/error-boundary.js:160:11)
+    at AppRouter (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/app-router.js:585:13)
+    at ServerRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/app-index.js:112:27)
+    at Root (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/app-index.js:117:11)
+
+React will try to recreate this component tree from scratch using the error boundary you provided, ReactDevOverlay. @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/app-index.js:32
+[   60952ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/api/auth/session:0
+[   60955ms] [ERROR] [next-auth][error][CLIENT_FETCH_ERROR] 
+https://next-auth.js.org/errors#client_fetch_error Unexpected token '<', "<!DOCTYPE "... is not valid JSON {error: Object, url: /api/auth/session, message: Unexpected token '<', "<!DOCTYPE "... is not valid JSON} @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/app-index.js:32
+[   61113ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/api/auth/session:0
+[   61113ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/api/auth/_log:0
+[   61121ms] [ERROR] [next-auth][error][CLIENT_FETCH_ERROR] 
+https://next-auth.js.org/errors#client_fetch_error Unexpected token '<', "<!DOCTYPE "... is not valid JSON {error: Object, url: /api/auth/session, message: Unexpected token '<', "<!DOCTYPE "... is not valid JSON} @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/app-index.js:32
+[   61455ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/api/auth/_log:0
+[   63821ms] [WARNING] [Fast Refresh] performing full reload because your application had an unrecoverable error @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/react-dev-overlay/app/hot-reloader-client.js:114
+[   64254ms] [WARNING] [Fast Refresh] performing full reload because your application had an unrecoverable error @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/react-dev-overlay/app/hot-reloader-client.js:114
+[   64386ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/image?url=%2Fgithub-mark-white.png&w=256&q=75:0
+[   64386ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/image?url=%2FLI-In-Bug.png&w=256&q=75:0
+[   64398ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/image?url=https%3A%2F%2Faxl8uyhwd5.ufs.sh%2Ff%2F7dF6fxvLS6wZw9WZ7SJ8nOBZapVftxEoKTACvXqeNHbLjIrJ&w=1920&q=75:0
+[   64441ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/image?url=https%3A%2F%2Futfs.io%2Ff%2Ff0469d7c-1504-41e4-be77-304fffc37bfb-5qlfk6.png&w=1920&q=75:0
+[   64441ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/image?url=https%3A%2F%2Faxl8uyhwd5.ufs.sh%2Ff%2F7dF6fxvLS6wZ0PtmrNSXqOiahMfzCpxbw1QBgN2dY7mVrs0l&w=1920&q=75:0
+[   64441ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/image?url=https%3A%2F%2Faxl8uyhwd5.ufs.sh%2Ff%2F7dF6fxvLS6wZ65fxGJOr3lbKi0DWTZNp1IQzRwxuPoO2UFgL&w=1920&q=75:0
+[   64494ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/image?url=https%3A%2F%2Futfs.io%2Ff%2F3dac2974-a161-4701-8e66-dac99c86a828-mp28yr.png&w=1920&q=75:0
+[   64495ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/image?url=https%3A%2F%2Futfs.io%2Ff%2Ff3d79570-72fb-4dcd-8c7c-453510fc9c17-q2hon4.png&w=1920&q=75:0
+[   64495ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/image?url=https%3A%2F%2Futfs.io%2Ff%2Ff0276cc0-1b38-4db6-a2f5-98f651e0e4c3-bhjdtr.png&w=1920&q=75:0
+[   64561ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/image?url=https%3A%2F%2Futfs.io%2Ff%2Ffff40f2c-fc20-4c89-94fb-a4192e7512f7-ibec8w.webp&w=1920&q=75:0
+[   64561ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/image?url=https%3A%2F%2Futfs.io%2Ff%2Fbba1915f-4cd2-4e1b-a979-2d93f4559671-wf79eu.png&w=1920&q=75:0
+[   64561ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/_next/image?url=https%3A%2F%2Faxl8uyhwd5.ufs.sh%2Ff%2F7dF6fxvLS6wZlqaLc5Ak0Q9EUqhDuix7O25SMdpCnayNmABv&w=1920&q=75:0
+[   65495ms] [WARNING] Image with src "https://axl8uyhwd5.ufs.sh/f/7dF6fxvLS6wZw9WZ7SJ8nOBZapVftxEoKTACvXqeNHbLjIrJ" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/utils/warn-once.js:15
+[   65496ms] [WARNING] Image with src "https://utfs.io/f/f0469d7c-1504-41e4-be77-304fffc37bfb-5qlfk6.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/utils/warn-once.js:15
+[   65496ms] [WARNING] Image with src "https://axl8uyhwd5.ufs.sh/f/7dF6fxvLS6wZ0PtmrNSXqOiahMfzCpxbw1QBgN2dY7mVrs0l" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/utils/warn-once.js:15
+[   65496ms] [WARNING] Image with src "https://axl8uyhwd5.ufs.sh/f/7dF6fxvLS6wZ65fxGJOr3lbKi0DWTZNp1IQzRwxuPoO2UFgL" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/utils/warn-once.js:15
+[   65496ms] [WARNING] Image with src "https://utfs.io/f/3dac2974-a161-4701-8e66-dac99c86a828-mp28yr.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/utils/warn-once.js:15
+[   65496ms] [WARNING] Image with src "https://utfs.io/f/f3d79570-72fb-4dcd-8c7c-453510fc9c17-q2hon4.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/utils/warn-once.js:15
+[   65496ms] [WARNING] Image with src "https://utfs.io/f/f0276cc0-1b38-4db6-a2f5-98f651e0e4c3-bhjdtr.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/utils/warn-once.js:15
+[   65496ms] [WARNING] Image with src "https://utfs.io/f/fff40f2c-fc20-4c89-94fb-a4192e7512f7-ibec8w.webp" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/utils/warn-once.js:15
+[   65497ms] [WARNING] Image with src "https://utfs.io/f/bba1915f-4cd2-4e1b-a979-2d93f4559671-wf79eu.png" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/utils/warn-once.js:15
+[   65497ms] [WARNING] Image with src "https://axl8uyhwd5.ufs.sh/f/7dF6fxvLS6wZlqaLc5Ak0Q9EUqhDuix7O25SMdpCnayNmABv" has "fill" but is missing "sizes" prop. Please add it to improve page performance. Read more: https://nextjs.org/docs/api-reference/next/image#sizes @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/utils/warn-once.js:15
+[   65514ms] Error: Dynamic server usage: Route / couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at trackDynamicDataAccessed (webpack-internal:///(rsc)/./node_modules/next/dist/server/app-render/dynamic-rendering.js:117:25)
+    at headers (webpack-internal:///(rsc)/./node_modules/next/dist/client/components/headers.js:40:60)
+    at getServerSession (webpack-internal:///(rsc)/./node_modules/next-auth/next/index.js:113:41)
+    at RecommendationsSection (webpack-internal:///(rsc)/./src/components/RecommendationsSection.tsx:27:86)
+[   65522ms] Error: Dynamic server usage: Route / couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at trackDynamicDataAccessed (webpack-internal:///(rsc)/./node_modules/next/dist/server/app-render/dynamic-rendering.js:117:25)
+    at headers (webpack-internal:///(rsc)/./node_modules/next/dist/client/components/headers.js:40:60)
+    at getServerSession (webpack-internal:///(rsc)/./node_modules/next-auth/next/index.js:113:41)
+    at RecommendationsSection (webpack-internal:///(rsc)/./src/components/RecommendationsSection.tsx:27:86)
+[   65523ms] Error: Dynamic server usage: Route / couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at trackDynamicDataAccessed (webpack-internal:///(rsc)/./node_modules/next/dist/server/app-render/dynamic-rendering.js:117:25)
+    at headers (webpack-internal:///(rsc)/./node_modules/next/dist/client/components/headers.js:40:60)
+    at getServerSession (webpack-internal:///(rsc)/./node_modules/next-auth/next/index.js:113:41)
+    at RecommendationsSection (webpack-internal:///(rsc)/./src/components/RecommendationsSection.tsx:27:86)
+[   65525ms] Error: Dynamic server usage: Route / couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at trackDynamicDataAccessed (webpack-internal:///(rsc)/./node_modules/next/dist/server/app-render/dynamic-rendering.js:117:25)
+    at headers (webpack-internal:///(rsc)/./node_modules/next/dist/client/components/headers.js:40:60)
+    at getServerSession (webpack-internal:///(rsc)/./node_modules/next-auth/next/index.js:113:41)
+    at RecommendationsSection (webpack-internal:///(rsc)/./src/components/RecommendationsSection.tsx:27:86)
+[   65526ms] Error: Dynamic server usage: Route / couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at trackDynamicDataAccessed (webpack-internal:///(rsc)/./node_modules/next/dist/server/app-render/dynamic-rendering.js:117:25)
+    at headers (webpack-internal:///(rsc)/./node_modules/next/dist/client/components/headers.js:40:60)
+    at getServerSession (webpack-internal:///(rsc)/./node_modules/next-auth/next/index.js:113:41)
+    at RecommendationsSection (webpack-internal:///(rsc)/./src/components/RecommendationsSection.tsx:27:86)
+[   65529ms] Error: Dynamic server usage: Route / couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at trackDynamicDataAccessed (webpack-internal:///(rsc)/./node_modules/next/dist/server/app-render/dynamic-rendering.js:117:25)
+    at headers (webpack-internal:///(rsc)/./node_modules/next/dist/client/components/headers.js:40:60)
+    at getServerSession (webpack-internal:///(rsc)/./node_modules/next-auth/next/index.js:113:41)
+    at RecommendationsSection (webpack-internal:///(rsc)/./src/components/RecommendationsSection.tsx:27:86)
+[   65529ms] Error: Dynamic server usage: Route / couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at trackDynamicDataAccessed (webpack-internal:///(rsc)/./node_modules/next/dist/server/app-render/dynamic-rendering.js:117:25)
+    at headers (webpack-internal:///(rsc)/./node_modules/next/dist/client/components/headers.js:40:60)
+    at getServerSession (webpack-internal:///(rsc)/./node_modules/next-auth/next/index.js:113:41)
+    at RecommendationsSection (webpack-internal:///(rsc)/./src/components/RecommendationsSection.tsx:27:86)
+[   65530ms] Error: Dynamic server usage: Route / couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at trackDynamicDataAccessed (webpack-internal:///(rsc)/./node_modules/next/dist/server/app-render/dynamic-rendering.js:117:25)
+    at headers (webpack-internal:///(rsc)/./node_modules/next/dist/client/components/headers.js:40:60)
+    at getServerSession (webpack-internal:///(rsc)/./node_modules/next-auth/next/index.js:113:41)
+    at RecommendationsSection (webpack-internal:///(rsc)/./src/components/RecommendationsSection.tsx:27:86)
+[   65531ms] Error: Dynamic server usage: Route / couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at trackDynamicDataAccessed (webpack-internal:///(rsc)/./node_modules/next/dist/server/app-render/dynamic-rendering.js:117:25)
+    at headers (webpack-internal:///(rsc)/./node_modules/next/dist/client/components/headers.js:40:60)
+    at getServerSession (webpack-internal:///(rsc)/./node_modules/next-auth/next/index.js:113:41)
+    at RecommendationsSection (webpack-internal:///(rsc)/./src/components/RecommendationsSection.tsx:27:86)
+[   65532ms] Error: Dynamic server usage: Route / couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at trackDynamicDataAccessed (webpack-internal:///(rsc)/./node_modules/next/dist/server/app-render/dynamic-rendering.js:117:25)
+    at headers (webpack-internal:///(rsc)/./node_modules/next/dist/client/components/headers.js:40:60)
+    at getServerSession (webpack-internal:///(rsc)/./node_modules/next-auth/next/index.js:113:41)
+    at RecommendationsSection (webpack-internal:///(rsc)/./src/components/RecommendationsSection.tsx:27:86)
+[   65535ms] [ERROR] The above error occurred in the <NotFoundErrorBoundary> component:
+
+    at Suspense
+    at Home (Server)
+    at Home (Server)
+    at InnerLayoutRouter (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/layout-router.js:243:11)
+    at RedirectErrorBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/redirect-boundary.js:74:9)
+    at RedirectBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/redirect-boundary.js:82:11)
+    at NotFoundErrorBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/not-found-boundary.js:76:9)
+    at NotFoundBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/not-found-boundary.js:84:11)
+    at LoadingBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/layout-router.js:349:11)
+    at ErrorBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/error-boundary.js:160:11)
+    at InnerScrollAndFocusHandler (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/layout-router.js:153:9)
+    at ScrollAndFocusHandler (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/layout-router.js:228:11)
+    at RenderFromTemplateContext (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/render-from-template-context.js:16:44)
+    at OuterLayoutRouter (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/layout-router.js:370:11)
+    at SessionProvider (webpack-internal:///(app-pages-browser)/./node_modules/next-auth/react/index.js:365:24)
+    at AuthProvider (webpack-internal:///(app-pages-browser)/./src/components/AuthProvider.tsx:13:11)
+    at main
+    at body
+    at html
+    at RootLayout (Server)
+    at RedirectErrorBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/redirect-boundary.js:74:9)
+    at RedirectBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/redirect-boundary.js:82:11)
+    at NotFoundErrorBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/not-found-boundary.js:76:9)
+    at NotFoundBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/not-found-boundary.js:84:11)
+    at DevRootNotFoundBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/dev-root-not-found-boundary.js:33:11)
+    at ReactDevOverlay (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/react-dev-overlay/app/ReactDevOverlay.js:87:9)
+    at HotReload (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/react-dev-overlay/app/hot-reloader-client.js:321:11)
+    at Router (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/app-router.js:207:11)
+    at ErrorBoundaryHandler (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/error-boundary.js:113:9)
+    at ErrorBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/error-boundary.js:160:11)
+    at AppRouter (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/app-router.js:585:13)
+    at ServerRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/app-index.js:112:27)
+    at Root (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/app-index.js:117:11)
+
+React will try to recreate this component tree from scratch using the error boundary you provided, ReactDevOverlay. @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/app-index.js:32
+[   65675ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/api/auth/session:0
+[   65681ms] [ERROR] [next-auth][error][CLIENT_FETCH_ERROR] 
+https://next-auth.js.org/errors#client_fetch_error Unexpected token '<', "<!DOCTYPE "... is not valid JSON {error: Object, url: /api/auth/session, message: Unexpected token '<', "<!DOCTYPE "... is not valid JSON} @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/app-index.js:32
+[   66032ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/api/auth/session:0
+[   66032ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/api/auth/_log:0
+[   66044ms] [ERROR] [next-auth][error][CLIENT_FETCH_ERROR] 
+https://next-auth.js.org/errors#client_fetch_error Unexpected token '<', "<!DOCTYPE "... is not valid JSON {error: Object, url: /api/auth/session, message: Unexpected token '<', "<!DOCTYPE "... is not valid JSON} @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/app-index.js:32
+[   66655ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/api/auth/_log:0
+[   75206ms] [WARNING] [Fast Refresh] performing full reload because your application had an unrecoverable error @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/react-dev-overlay/app/hot-reloader-client.js:114
+[   79264ms] [WARNING] [Fast Refresh] performing full reload because your application had an unrecoverable error @ webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/react-dev-overlay/app/hot-reloader-client.js:114
+[   80504ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/:0

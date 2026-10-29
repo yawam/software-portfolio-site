@@ -1,0 +1,53 @@
+[     100ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/:0
+[     340ms] Error: Dynamic server usage: Page with `dynamic = "force-dynamic"` won't be rendered statically.
+    at rq (file://C:\Users\gaming\Desktop\Portfolio\software-portfolio\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:40:8188)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at listOnTimeout (node:internal/timers:549:9)
+    at process.processTimers (node:internal/timers:523:7)
+    at async (file://C:\Users\gaming\Desktop\Portfolio\software-portfolio\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:40:10388)
+    at async rq (file://C:\Users\gaming\Desktop\Portfolio\software-portfolio\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:40:10093)
+    at async r5 (file://C:\Users\gaming\Desktop\Portfolio\software-portfolio\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:40:17706)
+[  104941ms] [WARNING] [Fast Refresh] performing full reload because your application had an unrecoverable error @ webpack-internal:///./node_modules/next/dist/client/components/react-dev-overlay/pages/hot-reloader-client.js:349
+[  106652ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/:0
+[  106897ms] Error: Dynamic server usage: Route / couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at trackDynamicDataAccessed (webpack-internal:///(rsc)/./node_modules/next/dist/server/app-render/dynamic-rendering.js:117:25)
+    at headers (webpack-internal:///(rsc)/./node_modules/next/dist/client/components/headers.js:40:60)
+    at getServerSession (webpack-internal:///(rsc)/./node_modules/next-auth/next/index.js:113:41)
+    at RecommendationsSection (webpack-internal:///(rsc)/./src/components/RecommendationsSection.tsx:27:86)
+[  109584ms] [WARNING] [Fast Refresh] performing full reload because your application had an unrecoverable error @ webpack-internal:///./node_modules/next/dist/client/components/react-dev-overlay/pages/hot-reloader-client.js:349
+[  110565ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/:0
+[  110872ms] Error: Dynamic server usage: Route / couldn't be rendered statically because it used `headers`. See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at trackDynamicDataAccessed (webpack-internal:///(rsc)/./node_modules/next/dist/server/app-render/dynamic-rendering.js:117:25)
+    at headers (webpack-internal:///(rsc)/./node_modules/next/dist/client/components/headers.js:40:60)
+    at getServerSession (webpack-internal:///(rsc)/./node_modules/next-auth/next/index.js:113:41)
+    at RecommendationsSection (webpack-internal:///(rsc)/./src/components/RecommendationsSection.tsx:27:86)
+[  112888ms] [WARNING] [Fast Refresh] performing full reload because your application had an unrecoverable error @ webpack-internal:///./node_modules/next/dist/client/components/react-dev-overlay/pages/hot-reloader-client.js:349
+[  113208ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/:0
+[  113612ms] Error: Dynamic server usage: Route / couldn't be rendered statically because it used unstable_noStore(). See more info here: https://nextjs.org/docs/messages/dynamic-server-error
+    at markCurrentScopeAsDynamic (webpack-internal:///(rsc)/./node_modules/next/dist/server/app-render/dynamic-rendering.js:94:25)
+    at unstable_noStore (webpack-internal:///(rsc)/./node_modules/next/dist/server/web/spec-extension/unstable-no-store.js:25:57)
+    at RecommendationsSection (webpack-internal:///(rsc)/./src/components/RecommendationsSection.tsx:29:65)
+    at eC (file://C:\Users\gaming\Desktop\Portfolio\software-portfolio\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:265189)
+    at e (file://C:\Users\gaming\Desktop\Portfolio\software-portfolio\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:269321)
+    at eL (file://C:\Users\gaming\Desktop\Portfolio\software-portfolio\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:269809)
+    at eJ (file://C:\Users\gaming\Desktop\Portfolio\software-portfolio\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:275773)
+    at eR (file://C:\Users\gaming\Desktop\Portfolio\software-portfolio\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:266017)
+    at eC (file://C:\Users\gaming\Desktop\Portfolio\software-portfolio\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:265059)
+    at e (file://C:\Users\gaming\Desktop\Portfolio\software-portfolio\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:269321)
+    at eL (file://C:\Users\gaming\Desktop\Portfolio\software-portfolio\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:269809)
+    at <unknown> (file://C:\Users\gaming\Desktop\Portfolio\software-portfolio\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:267040)
+    at Array.toJSON (file://C:\Users\gaming\Desktop\Portfolio\software-portfolio\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:267504)
+    at stringify (<anonymous>)
+    at eJ (file://C:\Users\gaming\Desktop\Portfolio\software-portfolio\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:275872)
+    at eR (file://C:\Users\gaming\Desktop\Portfolio\software-portfolio\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:266017)
+    at eC (file://C:\Users\gaming\Desktop\Portfolio\software-portfolio\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:265059)
+    at e (file://C:\Users\gaming\Desktop\Portfolio\software-portfolio\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:269321)
+    at eL (file://C:\Users\gaming\Desktop\Portfolio\software-portfolio\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:269809)
+    at <unknown> (file://C:\Users\gaming\Desktop\Portfolio\software-portfolio\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:267040)
+    at Array.toJSON (file://C:\Users\gaming\Desktop\Portfolio\software-portfolio\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:267504)
+    at stringify (<anonymous>)
+    at eJ (file://C:\Users\gaming\Desktop\Portfolio\software-portfolio\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:275872)
+    at eV (file://C:\Users\gaming\Desktop\Portfolio\software-portfolio\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:276390)
+    at Timeout._onTimeout (file://C:\Users\gaming\Desktop\Portfolio\software-portfolio\node_modules\next\dist\compiled\next-server\app-page.runtime.dev.js:35:266177)
+    at listOnTimeout (node:internal/timers:588:17)
+    at process.processTimers (node:internal/timers:523:7)
