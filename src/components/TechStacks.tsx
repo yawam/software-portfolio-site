@@ -3,15 +3,15 @@ import Image from "next/image";
 // Displays logos for primary stacks and additional proficiencies
 const topStacks = [
   {
-    src: "https://utfs.io/f/523f15b5-3bd6-4ee2-a20e-c0391cee7592-ruxgie.svg",
+    src: "/logos/next-js.svg",
     alt: "Next.js Logo",
   },
   {
-    src: "https://utfs.io/f/5b6138c6-76c9-4115-8f0b-17b96d0ec7af-igyywx.svg",
+    src: "/logos/typescript.svg",
     alt: "TypeScript logo",
   },
   {
-    src: "https://utfs.io/f/d0425e2d-fa5f-44ca-ae1d-e61a9a37dcc5-8ewyd5.svg",
+    src: "/logos/react-js.svg",
     alt: "React.js Logo",
   },
   {
@@ -22,7 +22,7 @@ const topStacks = [
 
 const stacks = [
   {
-    src: "https://utfs.io/f/b9f93697-c0f9-4461-a2c5-3094436a5042-z7y6p2.svg",
+    src: "/logos/node-js.svg",
     alt: "Node.js logo",
   },
   {
@@ -30,7 +30,7 @@ const stacks = [
     alt: "Express.js Logo",
   },
   {
-    src: "https://utfs.io/f/f717d8f1-8349-4a3f-ab04-a6ab2887a3dd-jw2dwd.svg",
+    src: "/logos/python.svg",
     alt: "Python Logo",
   },
   {
@@ -50,16 +50,16 @@ const stacks = [
     alt: "CSS Logo",
   },
   {
-    src: "https://utfs.io/f/a968baf0-693c-4fd9-8d4e-8303b7fc93f7-1qgrdc.svg",
+    src: "/logos/tailwind.svg",
     alt: "Tailwind Logo",
   },
   {
-    src: "https://utfs.io/f/bf546595-7e97-4ef4-9709-6561913c82bf-z091xq.svg",
+    src: "/logos/supabase.svg",
     alt: "Supabase Logo",
   },
 
   {
-    src: "https://utfs.io/f/b9362961-0ce3-4658-9c10-4c7a313ee620-w0h17w.svg",
+    src: "/logos/prisma.svg",
     alt: "Prisma Logo",
   },
   {

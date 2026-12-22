@@ -29,5 +29,9 @@ export async function POST(
     rec.recommender_name ?? "",
     rec.isApproved,
   );
+  await prisma.recommendation.update({
+    where: { id },
+    data: { photo_requested_at: new Date() },
+  });
   return NextResponse.json({ success: true });
 }

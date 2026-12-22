@@ -11,6 +11,7 @@ interface AdminRecommendation {
   recommender_title: string | null;
   recommendation: string | null;
   isApproved: boolean;
+  photo_requested_at: Date | string | null;
 }
 
 // Admin-only view for approving, declining, or deleting recommendations.
@@ -38,12 +39,14 @@ export default function AdminRecommendations({
     }
   };
 
-  const missingPhoto = recommendations.filter((r) => !r.image_url).length;
+  const noPhoto = recommendations.filter((r) => !r.image_url);
+  const missingPhoto = noPhoto.length;
+  const notYetEmailed = noPhoto.filter((r) => !r.photo_requested_at).length;
 
   const requestAllPhotos = async () => {
     if (
       !window.confirm(
-        `Email everyone without a photo (${missingPhoto} recommendation${missingPhoto === 1 ? "" : "s"}) asking them to add one?`,
+        `Email the ${notYetEmailed} recommender${notYetEmailed === 1 ? "" : "s"} without a photo who haven't been emailed yet?`,
       )
     ) {
       return;
@@ -57,6 +60,7 @@ export default function AdminRecommendations({
       toast.success(`Sent ${data.sent} photo request email(s) 📸`, {
         id: toastId,
       });
+      startTransition(() => router.refresh());
     } else {
       toast.error("Couldn't send photo requests", { id: toastId });
     }
@@ -68,14 +72,24 @@ export default function AdminRecommendations({
         <div className="mb-4 flex flex-wrap items-center gap-4 rounded-xl bg-amber-300/10 p-4">
           <p className="text-amber-200">
             {missingPhoto} recommendation
-            {missingPhoto === 1 ? " has" : "s have"} no photo.
+            {missingPhoto === 1 ? " has" : "s have"} no photo
+            {missingPhoto - notYetEmailed > 0 &&
+              ` (${missingPhoto - notYetEmailed} already emailed)`}
+            .
           </p>
-          <button
-            onClick={requestAllPhotos}
-            className="rounded bg-amber-400 px-4 py-2 text-sm font-medium text-black transition hover:bg-amber-500"
-          >
-            📸 Email them all asking for a photo
-          </button>
+          {notYetEmailed > 0 ? (
+            <button
+              onClick={requestAllPhotos}
+              className="rounded bg-amber-400 px-4 py-2 text-sm font-medium text-black transition hover:bg-amber-500"
+            >
+              📸 Email the {notYetEmailed} not yet emailed
+            </button>
+          ) : (
+            <p className="text-sm text-amber-200/80">
+              Everyone&apos;s been emailed. Use the 📷 on a card to nudge someone
+              again.
+            </p>
+          )}
         </div>
       )}
       <div className="columns-1 gap-4 md:columns-2 lg:columns-3">
@@ -110,6 +124,16 @@ export default function AdminRecommendations({
                   error: "Recommendation decline failed",
                 },
               )
+            }
+            photoRequestedAt={
+              recommendation.photo_requested_at
+                ? new Date(
+                    recommendation.photo_requested_at,
+                  ).toLocaleDateString("en-US", {
+                    month: "short",
+                    day: "numeric",
+                  })
+                : undefined
             }
             onRequestPhoto={() =>
               runAction(

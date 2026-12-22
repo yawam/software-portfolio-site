@@ -22,6 +22,8 @@ model Recommendation {
   recommendation    String?
   isApproved        Boolean @default(false)
   recommender_email String?
+  // When the admin last emailed this person asking for a photo (null = never)
+  photo_requested_at DateTime?
 }
 
 model Project {

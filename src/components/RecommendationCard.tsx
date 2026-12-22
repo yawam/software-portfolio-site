@@ -25,6 +25,8 @@ interface RecommendationCardProps {
   onDecline?: () => void;
   onDelete?: () => void;
   onRequestPhoto?: () => void;
+  // e.g. "Dec 22": when the admin last emailed them asking for a photo
+  photoRequestedAt?: string;
 }
 
 function initials(name: string) {
@@ -52,6 +54,7 @@ export default function RecommendationCard({
   onDecline,
   onDelete,
   onRequestPhoto,
+  photoRequestedAt,
 }: RecommendationCardProps) {
   const isAdminMode = onApprove || onDecline || onDelete;
   const [editing, setEditing] = useState(false);
@@ -103,7 +106,12 @@ export default function RecommendationCard({
         </div>
       </div>
       {isAdminMode && !image_url && (
-        <p className="mb-2 text-sm text-amber-300">No photo uploaded</p>
+        <p className="mb-2 text-sm text-amber-300">
+          No photo uploaded
+          {photoRequestedAt
+            ? ` · 📧 photo request sent ${photoRequestedAt}`
+            : " · not emailed yet"}
+        </p>
       )}
       {editing ? (
         <form
@@ -175,7 +183,11 @@ export default function RecommendationCard({
             <button
               onClick={onRequestPhoto}
               disabled={isPending}
-              title="Email them asking for a photo"
+              title={
+                photoRequestedAt
+                  ? `Already emailed ${photoRequestedAt}. Click to send again`
+                  : "Email them asking for a photo"
+              }
               className="rounded p-2 text-amber-300 transition-all hover:bg-amber-300/20 hover:shadow-lg"
             >
               <Camera />
