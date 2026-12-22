@@ -8,7 +8,6 @@ import { FcGoogle } from "react-icons/fc";
 
 // Admin portal for approving recommendations; access is email-gated
 export default async function Admin() {
-  const recommendations = await getRecommendationsByApprovalPriority();
   const session = await getServerSession(authOptions);
   const adminCheck = await isAdmin(session?.user?.email ?? null);
 
@@ -29,6 +28,11 @@ export default async function Admin() {
       </div>
     );
   }
+  // Only load recommendations once we know this is an admin
+  const recommendations = (await getRecommendationsByApprovalPriority()).map(
+    // Don't serialize recommender emails into client props
+    ({ recommender_email: _email, ...rest }) => rest,
+  );
   return (
     <div className="flex w-full flex-col">
       <div className="mt-10 flex w-full flex-col p-10">

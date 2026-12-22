@@ -83,6 +83,24 @@ export async function getApprovedRecommendations() {
   }
 }
 
+// Approved recommendations, plus the signed-in viewer's own pending ones so
+// they can see (and add a photo to) what they submitted.
+export async function getRecommendationsForViewer(viewerEmail: string | null) {
+  try {
+    return await prisma.recommendation.findMany({
+      where: viewerEmail
+        ? {
+            OR: [{ isApproved: true }, { recommender_email: viewerEmail }],
+          }
+        : { isApproved: true },
+      orderBy: { id: "asc" },
+    });
+  } catch (error) {
+    console.error("Error fetching recommendations:", error);
+    return [];
+  }
+}
+
 export async function getRecommendationsByApprovalPriority() {
   try {
     // Admin view lists unapproved testimonials first for review
@@ -99,7 +117,6 @@ export async function getRecommendationsByApprovalPriority() {
 }
 
 export async function isAdmin(email: string | undefined | null) {
-  console.log("Email in isAdmin:", email);
   if (!email) return false;
 
   const admin = await prisma.admin.findUnique({

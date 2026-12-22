@@ -1,11 +1,13 @@
-import { getApprovedRecommendations } from "@/lib/dbCalls";
+import { getRecommendationsForViewer } from "@/lib/dbCalls";
+import { getSessionEmail } from "@/lib/auth";
 import RecommendationCard from "./RecommendationCard";
 import AddRecommendationButton from "./AddRecommendationButton";
 import AdminPanelButton from "./AdminPanelButton";
 
 // Public recommendations feed with shortcut for admins to moderate
 export default async function RecommendationsSection() {
-  const recommendations = await getApprovedRecommendations();
+  const sessionEmail = await getSessionEmail();
+  const recommendations = await getRecommendationsForViewer(sessionEmail);
   return (
     <div className="my-10 px-2 md:mx-2">
       <div
@@ -29,7 +31,13 @@ export default async function RecommendationsSection() {
             recommender_name={recommendation.recommender_name ?? ""}
             recommender_title={recommendation.recommender_title ?? ""}
             recommendation={recommendation.recommendation ?? ""}
-            recommender_email={recommendation.recommender_email ?? ""}
+            // Ownership is computed here on the server; the email itself never
+            // reaches the browser.
+            isOwner={
+              !!sessionEmail &&
+              recommendation.recommender_email === sessionEmail
+            }
+            awaitingApproval={!recommendation.isApproved}
           />
         ))}
       </div>

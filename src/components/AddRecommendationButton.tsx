@@ -9,18 +9,19 @@ import { useRouter } from "next/navigation";
 import Input from "./Input";
 import Textarea from "./Textarea";
 
-// Handles the modal flow for submitting recommendations with optional image upload
+const emptyForm = {
+  recommender_name: "",
+  recommender_title: "",
+  recommendation: "",
+  image_url: "",
+};
+
+// Handles the modal flow for submitting recommendations (photo required)
 export default function AddRecommendationButton() {
   const [open, setOpen] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
   const { data: session, status } = useSession();
-  const [formData, setFormData] = useState({
-    recommender_name: "",
-    recommender_title: "",
-    recommendation: "",
-    image_url: "",
-    recommender_email: "",
-  });
+  const [formData, setFormData] = useState(emptyForm);
 
   const handleSignIn = () => {
     signIn("google", { callbackUrl: "/#recommendations" });
@@ -36,68 +37,29 @@ export default function AddRecommendationButton() {
   const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    const payload = {
-      ...formData,
-      recommender_email: session?.user?.email ?? "",
-    };
+    if (!formData.image_url) {
+      toast.error("Please upload a photo of yourself before submitting.");
+      return;
+    }
 
+    // The server takes your email from your Google session and sends the
+    // confirmation emails, so we only send the form fields here.
     const res = await fetch("/api/recommendations", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify(payload),
+      body: JSON.stringify(formData),
     });
 
     if (res.ok) {
       toast.success("Recommendation added successfully!");
       setOpen(false);
-      handleRecommendationSentEmail();
       router.refresh();
-      setFormData({
-        recommender_name: "",
-        recommender_title: "",
-        recommendation: "",
-        image_url: "",
-        recommender_email: "",
-      });
+      setFormData(emptyForm);
     } else {
-      toast.error("Failed to add recommendation. Please try again.");
-    }
-  };
-
-  const handleRecommendationSentEmail = async () => {
-    const userEmail = session?.user?.email;
-    const userName = session?.user?.name;
-
-    const emailPayloads = [
-      {
-        to: userEmail,
-        subject: "Your recommendation has been sent.",
-        html: `<h2>Hi ${userName},</h2>
-          <p>Thank you for your recommendation. It has been sent to the admin (Master PY) for approval.</p>
-          <p>We will get back to you as soon as the recommendation is approved.</p>
-          <p>Best regards,</p><h2>Admin's AI Assistant</h2>`,
-      },
-      {
-        to: "yawam0902@gmail.com",
-        subject: "📬 New Recommendation Submitted",
-        html: `<h2>Hey Master PY,</h2>
-          <p><strong>${userName}</strong> just submitted a new recommendation.</p>
-          <p>Head to the admin panel to approve or review it when you’re ready.</p>
-          <p><a href="https://pyfolio.dev/admin" target="_blank">Go to Admin Panel</a></p>
-          <p>🚀 Your AI Assistant is always on duty.</p>`,
-      },
-    ];
-
-    for (const payload of emailPayloads) {
-      await fetch("/api/email", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
+      const data = await res.json().catch(() => ({}));
+      toast.error(data.error ?? "Failed to add recommendation. Please try again.");
     }
   };
 
@@ -113,6 +75,17 @@ export default function AddRecommendationButton() {
               <LogOut />
             </span>
             <span className="hidden text-lg font-medium md:block">Logout</span>
+          </button>
+        )}
+        {status === "unauthenticated" && (
+          // Lets recommenders sign in to edit their recommendation or add a photo
+          <button
+            onClick={handleSignIn}
+            title="Sign in to edit your recommendation"
+            className="flex items-center justify-center gap-2 rounded-xl bg-white p-4 text-lg text-black shadow-md transition hover:bg-slate-100"
+          >
+            <FcGoogle size={24} />
+            <span className="hidden text-lg font-medium md:block">Sign in</span>
           </button>
         )}
         <button
@@ -175,14 +148,15 @@ export default function AddRecommendationButton() {
                 />
                 <div>
                   <p className="text-gray-400">
-                    Upload your finest portrait | Don&apos;t ruin my site
+                    Upload your finest portrait (required) | Don&apos;t ruin
+                    my site
                   </p>
                   <p className="mb-2 text-sm text-gray-400">
                     Image max-size: 4mb
                   </p>
                   <ImageUpload
                     onUpload={(url) =>
-                      setFormData({ ...formData, image_url: url })
+                      setFormData((prev) => ({ ...prev, image_url: url }))
                     }
                     onUploadStart={() => setIsUploading(true)}
                     onUploadComplete={() => setIsUploading(false)}
@@ -192,9 +166,13 @@ export default function AddRecommendationButton() {
                 <button
                   type="submit"
                   className="rounded bg-sky-600 px-4 py-2 text-white transition hover:bg-sky-700"
-                  disabled={isUploading}
+                  disabled={isUploading || !formData.image_url}
                 >
-                  {isUploading ? "Uploading..." : "Submit"}
+                  {isUploading
+                    ? "Uploading..."
+                    : formData.image_url
+                      ? "Submit"
+                      : "Upload a photo to submit"}
                 </button>
               </form>
             ) : (
@@ -217,4 +195,3 @@ export default function AddRecommendationButton() {
     </>
   );
 }
-//  to do next, add an image to the email sender image icon, create AI assistant for users to learn about master PY

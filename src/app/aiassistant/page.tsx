@@ -38,7 +38,6 @@ export default function AiAssistant() {
   const handleCloseSignInModal = () => {
     router.push("/aboutme");
   };
-  console.log("Session:", session);
 
   if (!session) {
     return (

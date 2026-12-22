@@ -51,22 +51,13 @@ export default function ChatInterface({ username }: ChatInterfaceProps) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: [...messages, userMsg] }),
       });
-      if (res.status === 429) {
-        setMessages((prev) => [
-          ...prev,
-          {
-            role: "assistant",
-            content:
-              "🚦 Too many requests or quota exceeded. Please wait or check your OpenAI plan.",
-          },
-        ]);
-      } else {
-        const data = await res.json();
-        setMessages((prev) => [
-          ...prev,
-          { role: "assistant", content: data.content || "No response." },
-        ]);
-      }
+      // The API route always returns { content } with a friendly message,
+      // including for errors (429, 401, 500)
+      const data = await res.json();
+      setMessages((prev) => [
+        ...prev,
+        { role: "assistant", content: data.content || "No response." },
+      ]);
     } catch (error) {
       setMessages((prev) => [
         ...prev,

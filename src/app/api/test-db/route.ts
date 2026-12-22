@@ -6,7 +6,7 @@ export async function GET() {
     return new Response(JSON.stringify({ success: true }), { status: 200 });
   } catch (error) {
     console.error("Error testing database connection:", error);
-    return new Response(JSON.stringify({ success: false, error: error }), {
+    return new Response(JSON.stringify({ success: false }), {
       status: 500,
     });
   }

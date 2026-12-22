@@ -2,136 +2,140 @@
 import RecommendationCard from "@/components/RecommendationCard";
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
-import toast, { Toast } from "react-hot-toast";
-import { useSession } from "next-auth/react";
+import toast from "react-hot-toast";
 
-// Admin-only view for approving, declining, or deleting recommendations
+interface AdminRecommendation {
+  id: number;
+  image_url: string | null;
+  recommender_name: string | null;
+  recommender_title: string | null;
+  recommendation: string | null;
+  isApproved: boolean;
+}
+
+// Admin-only view for approving, declining, or deleting recommendations.
+// The approval/decline emails are sent by the server routes, not from here.
 export default function AdminRecommendations({
   recommendations,
 }: {
-  recommendations: any[];
+  recommendations: AdminRecommendation[];
 }) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
-  const { data: session } = useSession();
 
-  const handleApprove = async (id: number, email: string, name: string) => {
-    toast.loading("Approving recommendation...");
-    const res = await fetch(`/api/recommendations/${id}/approve`, {
-      method: "PATCH",
-    });
-
+  const runAction = async (
+    url: string,
+    method: "PATCH" | "DELETE" | "POST",
+    labels: { loading: string; success: string; error: string },
+  ) => {
+    const toastId = toast.loading(labels.loading);
+    const res = await fetch(url, { method });
     if (res.ok) {
-      toast.dismiss();
-      toast.success("Recommendation approved");
-      handleRecommendationEmailApproved(email, name);
-      startTransition(() => router.refresh()); // or revalidate
-    } else {
-      toast.error("Recommendation approval failed");
-    }
-  };
-
-  const handleDecline = async (id: number, email: string, name: string) => {
-    toast.loading("Declining recommendation...");
-    const res = await fetch(`/api/recommendations/${id}/decline`, {
-      method: "PATCH",
-    });
-
-    if (res.ok) {
-      toast.dismiss();
-      toast.success("Recommendation declined");
-      handleRecommendationEmailDeclined(email, name);
+      toast.success(labels.success, { id: toastId });
       startTransition(() => router.refresh());
     } else {
-      toast.error("Recommendation decline failed");
+      toast.error(labels.error, { id: toastId });
     }
   };
 
-  const handleDelete = async (id: number) => {
-    toast.loading("Deleting recommendation...");
-    const res = await fetch(`/api/recommendations/${id}/delete`, {
-      method: "DELETE",
-    });
+  const missingPhoto = recommendations.filter((r) => !r.image_url).length;
 
+  const requestAllPhotos = async () => {
+    if (
+      !window.confirm(
+        `Email everyone without a photo (${missingPhoto} recommendation${missingPhoto === 1 ? "" : "s"}) asking them to add one?`,
+      )
+    ) {
+      return;
+    }
+    const toastId = toast.loading("Sending photo requests...");
+    const res = await fetch("/api/recommendations/request-photos", {
+      method: "POST",
+    });
     if (res.ok) {
-      toast.dismiss();
-      toast.success("Recommendation deleted");
-      startTransition(() => router.refresh());
+      const data = await res.json();
+      toast.success(`Sent ${data.sent} photo request email(s) 📸`, {
+        id: toastId,
+      });
     } else {
-      toast.error("Recommendation delete failed");
+      toast.error("Couldn't send photo requests", { id: toastId });
     }
-  };
-
-  const handleRecommendationEmailApproved = async (
-    email: string,
-    name: string,
-  ) => {
-    await fetch("/api/email", {
-      method: "POST",
-      body: JSON.stringify({
-        to: email,
-        subject: "Your recommendation has been approved.",
-        html: `<h2>Hi ${name},</h2><p>Thank you for your recommendation once again. It has been approved by the admin(Master PY) and he is grateful to your contribution in his professional success. You can now view your recommendation displayed on the portfolio website <a href="https://software-portfolio-site.vercel.app/#recommendations" target="_blank">here</a>.</p><p>Cheers!,</p><h3>Admin's AI Assistant</h3>`,
-      }),
-      headers: {
-        "Content-Type": "application/json",
-      },
-    });
-  };
-
-  const handleRecommendationEmailDeclined = async (
-    email: string,
-    name: string,
-  ) => {
-    await fetch("/api/email", {
-      method: "POST",
-      body: JSON.stringify({
-        to: email,
-        subject: "Your recommendation has been declined.",
-        html: `<h2>Hi ${name},</h2><p>Thank you for your recommendation. Unfortunately, it has been declined by the admin(Master PY). There's probably an error in your recommendation. Master PY will reach out to you so we can get things fixed up </p><p>Best regards!</p><h3>Admin's AI Assistant</h3>`,
-      }),
-      headers: {
-        "Content-Type": "application/json",
-      },
-    });
   };
 
   return (
-    <div className="columns-1 gap-4 md:columns-2 lg:columns-3">
-      {recommendations.map((recommendation) => (
-        <RecommendationCard
-          key={recommendation.id}
-          image_url={recommendation.image_url ?? ""}
-          recommendation_id={recommendation.id}
-          recommender_name={recommendation.recommender_name ?? ""}
-          recommender_title={recommendation.recommender_title ?? ""}
-          recommendation={recommendation.recommendation ?? ""}
-          recommender_email={recommendation.recommender_email ?? ""}
-          isApproved={recommendation.isApproved}
-          isPending={isPending}
-          onApprove={() => {
-            startTransition(() =>
-              handleApprove(
-                recommendation.id,
-                recommendation.recommender_email,
-                recommendation.recommender_name,
-              ),
-            );
-          }}
-          onDecline={() => {
-            startTransition(() =>
-              handleDecline(
-                recommendation.id,
-                recommendation.recommender_email,
-                recommendation.recommender_name,
-              ),
-            );
-          }}
-          onDelete={() => {
-            startTransition(() => handleDelete(recommendation.id));
-          }}
-        />
-      ))}
-    </div>
+    <>
+      {missingPhoto > 0 && (
+        <div className="mb-4 flex flex-wrap items-center gap-4 rounded-xl bg-amber-300/10 p-4">
+          <p className="text-amber-200">
+            {missingPhoto} recommendation
+            {missingPhoto === 1 ? " has" : "s have"} no photo.
+          </p>
+          <button
+            onClick={requestAllPhotos}
+            className="rounded bg-amber-400 px-4 py-2 text-sm font-medium text-black transition hover:bg-amber-500"
+          >
+            📸 Email them all asking for a photo
+          </button>
+        </div>
+      )}
+      <div className="columns-1 gap-4 md:columns-2 lg:columns-3">
+        {recommendations.map((recommendation) => (
+          <RecommendationCard
+            key={recommendation.id}
+            image_url={recommendation.image_url ?? ""}
+            recommendation_id={recommendation.id}
+            recommender_name={recommendation.recommender_name ?? ""}
+            recommender_title={recommendation.recommender_title ?? ""}
+            recommendation={recommendation.recommendation ?? ""}
+            isApproved={recommendation.isApproved}
+            isPending={isPending}
+            onApprove={() =>
+              runAction(
+                `/api/recommendations/${recommendation.id}/approve`,
+                "PATCH",
+                {
+                  loading: "Approving recommendation...",
+                  success: "Recommendation approved",
+                  error: "Recommendation approval failed",
+                },
+              )
+            }
+            onDecline={() =>
+              runAction(
+                `/api/recommendations/${recommendation.id}/decline`,
+                "PATCH",
+                {
+                  loading: "Declining recommendation...",
+                  success: "Recommendation declined",
+                  error: "Recommendation decline failed",
+                },
+              )
+            }
+            onRequestPhoto={() =>
+              runAction(
+                `/api/recommendations/${recommendation.id}/request-photo`,
+                "POST",
+                {
+                  loading: "Sending photo request...",
+                  success: "Photo request sent 📸",
+                  error: "Couldn't send photo request",
+                },
+              )
+            }
+            onDelete={() =>
+              runAction(
+                `/api/recommendations/${recommendation.id}/delete`,
+                "DELETE",
+                {
+                  loading: "Deleting recommendation...",
+                  success: "Recommendation deleted",
+                  error: "Recommendation delete failed",
+                },
+              )
+            }
+          />
+        ))}
+      </div>
+    </>
   );
 }

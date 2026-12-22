@@ -22,13 +22,13 @@ npx prisma generate       # Regenerate Prisma client after schema changes
 
 **Data layer:** All Prisma queries go through `src/lib/dbCalls.ts`. The Prisma singleton is in `src/lib/prisma.ts` to prevent dev-mode connection leaks. API routes handle mutations; `dbCalls.ts` functions are used for server-side reads in page components.
 
-**Database models:** `Project`, `Clone`, `Recommendation`, `Admin` — defined in `prisma/schema.prisma`.
+**Database models:** `Project`, `Clone`, `Recommendation`, `Admin`, `ChatUsage` (per-user daily AI assistant usage) — defined in `prisma/schema.prisma`.
 
 **API routes** live in `src/app/api/`:
 - `projects/` and `clones/` — CRUD, admin-only for writes
-- `recommendations/[id]/(approve|decline|edit|delete)` — admin recommendation workflow
-- `chat/` — OpenAI GPT-4o-mini endpoint; system prompt loaded from `src/app/api/chat/prompt.md`
-- `email/` — Resend API
+- `recommendations/` — POST requires sign-in and a photo; recommender email comes from the session
+- `recommendations/[id]/(approve|decline|delete|request-photo)` and `recommendations/request-photos` — admin only; `edit` — the recommender only
+- `chat/` — Claude Haiku 5.5 (Anthropic SDK) endpoint, signed-in users only, daily caps in `src/lib/chatLimits.ts`; system prompt loaded from `src/app/api/chat/prompt.md`
 - `uploadthing/` — file upload handling (images for projects)
 
 **Path alias:** `@/*` maps to `./src/*`
@@ -36,6 +36,9 @@ npx prisma generate       # Regenerate Prisma client after schema changes
 **Image domains allowed** (next.config.mjs): `utfs.io`, `axl8uyhwd5.ufs.sh`, `lh3.googleusercontent.com`
 
 ## Key Patterns
+
+- **Email:** sent only from server code via `src/lib/email.ts` (Resend). Never add a public API route that sends email with caller-supplied recipients or content; escape user text with `escapeHtml`.
+- **Privacy:** never pass `recommender_email` (or other emails) into client component props; compute flags like `isOwner` on the server.
 
 - **Rich text:** Project descriptions use React Quill for editing (`ProjectRichTextEditor`) and `RichTextPreview` for display. Quill styles are injected globally in `globals.css`.
 - **File uploads:** `ImageUpload` component wraps Uploadthing; images are stored on Uploadthing CDN.
@@ -52,7 +55,7 @@ GOOGLE_CLIENT_ID      # Google OAuth
 GOOGLE_CLIENT_SECRET
 NEXTAUTH_URL          # e.g. http://localhost:3000
 NEXTAUTH_SECRET
-OPENAI_API_KEY        # For /aiassistant chat
+ANTHROPIC_API_KEY     # For /aiassistant chat (Claude)
 UPLOADTHING_TOKEN     # For image uploads
 RESEND_API_KEY        # For email
 ```

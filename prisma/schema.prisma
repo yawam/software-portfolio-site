@@ -42,3 +42,14 @@ model Clone {
   video_url         String?
   under_construction Boolean @default(false)
 }
+
+// One row per signed-in user per UTC day, used to cap AI assistant usage
+model ChatUsage {
+  id    Int    @id @default(autoincrement())
+  email String
+  day   String // YYYY-MM-DD (UTC)
+  count Int    @default(0)
+
+  @@unique([email, day])
+  @@index([day])
+}

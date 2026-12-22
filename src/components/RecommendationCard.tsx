@@ -1,25 +1,41 @@
 "use client";
 import { useState, useTransition } from "react";
-import { useSession } from "next-auth/react";
 import Image from "next/image";
-import { Check, X, Trash2, Pencil } from "lucide-react";
+import { Check, X, Trash2, Pencil, Camera } from "lucide-react";
 import { cn } from "@/lib/utils";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
+import ImageUpload from "./ImageUpload";
 
-// Card used in both public feed and admin panel with optional moderation actions
+// Card used in both public feed and admin panel with optional moderation actions.
+// Note: the recommender's email is never passed to this client component, so it
+// can't be scraped from the page. Ownership is decided on the server (isOwner).
 interface RecommendationCardProps {
   image_url: string;
   recommendation_id: number;
   recommender_name: string;
   recommendation: string;
   recommender_title: string;
-  recommender_email: string;
+  isOwner?: boolean;
   isApproved?: boolean;
+  // Shown to the recommender on their own card while it awaits approval
+  awaitingApproval?: boolean;
   isPending?: boolean;
   onApprove?: () => void;
   onDecline?: () => void;
   onDelete?: () => void;
+  onRequestPhoto?: () => void;
+}
+
+function initials(name: string) {
+  return (
+    name
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part[0]?.toUpperCase())
+      .join("") || "?"
+  );
 }
 
 export default function RecommendationCard({
@@ -28,34 +44,23 @@ export default function RecommendationCard({
   recommender_name,
   recommendation,
   recommender_title,
-  recommender_email,
+  isOwner,
   isApproved,
+  awaitingApproval,
   isPending,
   onApprove,
   onDecline,
   onDelete,
+  onRequestPhoto,
 }: RecommendationCardProps) {
   const isAdminMode = onApprove || onDecline || onDelete;
-  const { data: session } = useSession();
-  const isRecommender = session?.user?.email === recommender_email;
   const [editing, setEditing] = useState(false);
   const [editedText, setEditedText] = useState(recommendation);
+  const [newImageUrl, setNewImageUrl] = useState("");
+  const [isUploading, setIsUploading] = useState(false);
   const [isEditingPending, startTransitionEdit] = useTransition();
   const router = useRouter();
 
-  const handleRecommendationEditEmail = async () => {
-    await fetch(`/api/email`, {
-      method: "POST",
-      body: JSON.stringify({
-        to: recommender_email,
-        subject: "Your recommendation has been edited.",
-        html: `<h2>Hi ${recommender_name},</h2><p>Your recommendation has been edited successfully and has been sent to the admin(Master PY) for approval. You should receive an email once it has been approved. </p><p>Best regards!</p><h3>Admin's AI Assistant</h3>`,
-      }),
-      headers: {
-        "Content-Type": "application/json",
-      },
-    });
-  };
   return (
     <div
       className={cn(
@@ -65,23 +70,41 @@ export default function RecommendationCard({
             ? "bg-emerald-500/30"
             : "bg-red-500/30"
           : "bg-neutral-500/30",
+        awaitingApproval && "border border-dashed border-amber-300/60",
       )}
     >
+      {awaitingApproval && (
+        <p className="mb-2 text-sm text-amber-300">
+          Only you can see this: it&apos;s waiting for PY&apos;s approval
+          {!image_url && ". Add your photo with the ✏️ below!"}
+        </p>
+      )}
       <div className="mb-4 flex items-center justify-between">
         <div className="relative h-[75px] w-[75px]">
-          <Image
-            src={image_url}
-            alt="recommender image"
-            fill
-            style={{ objectFit: "cover" }}
-            className="rounded-full shadow-2xl shadow-sky-300/20"
-          />
+          {image_url ? (
+            <Image
+              src={image_url}
+              alt={`${recommender_name}'s photo`}
+              fill
+              sizes="75px"
+              style={{ objectFit: "cover" }}
+              className="rounded-full shadow-2xl shadow-sky-300/20"
+            />
+          ) : (
+            // Fallback avatar for older recommendations submitted without a photo
+            <div className="flex h-full w-full items-center justify-center rounded-full bg-sky-800 text-2xl font-semibold text-white shadow-2xl shadow-sky-300/20">
+              {initials(recommender_name)}
+            </div>
+          )}
         </div>
         <div>
           <p>{recommender_name}</p>
           <p className="text-sm text-neutral-400">{recommender_title}</p>
         </div>
       </div>
+      {isAdminMode && !image_url && (
+        <p className="mb-2 text-sm text-amber-300">No photo uploaded</p>
+      )}
       {editing ? (
         <form
           onSubmit={(e) => {
@@ -91,23 +114,21 @@ export default function RecommendationCard({
                 `/api/recommendations/${recommendation_id}/edit`,
                 {
                   method: "PATCH",
-                  headers: {
-                    "Content-Type": "application/json",
-                  },
+                  headers: { "Content-Type": "application/json" },
                   body: JSON.stringify({
                     recommendation: editedText,
-                    isApproved: false,
+                    image_url: newImageUrl || undefined,
                   }),
                 },
               );
 
               if (res.ok) {
-                toast.success("Recommendation updated!");
-                handleRecommendationEditEmail();
+                toast.success("Recommendation updated and sent for approval!");
                 setEditing(false);
                 router.refresh();
               } else {
-                toast.error("Update failed");
+                const data = await res.json().catch(() => ({}));
+                toast.error(data.error ?? "Update failed");
               }
             });
           }}
@@ -119,13 +140,21 @@ export default function RecommendationCard({
             className="w-full rounded bg-neutral-700 p-2 text-white"
             rows={4}
           />
+          <p className="mt-2 text-sm text-gray-400">
+            {image_url ? "Replace your photo (optional)" : "Add your photo"}
+          </p>
+          <ImageUpload
+            onUpload={setNewImageUrl}
+            onUploadStart={() => setIsUploading(true)}
+            onUploadComplete={() => setIsUploading(false)}
+          />
           <div className="flex items-center justify-end space-x-2">
             <button
               type="submit"
               className="mt-2 rounded bg-sky-600 px-4 py-1 text-sm text-white hover:bg-sky-700"
-              disabled={isEditingPending}
+              disabled={isEditingPending || isUploading}
             >
-              Save
+              {isUploading ? "Uploading..." : "Save"}
             </button>
             <button
               type="button"
@@ -142,6 +171,16 @@ export default function RecommendationCard({
       )}
       {isAdminMode ? (
         <div className="flex items-center justify-end gap-2">
+          {onRequestPhoto && !image_url && (
+            <button
+              onClick={onRequestPhoto}
+              disabled={isPending}
+              title="Email them asking for a photo"
+              className="rounded p-2 text-amber-300 transition-all hover:bg-amber-300/20 hover:shadow-lg"
+            >
+              <Camera />
+            </button>
+          )}
           {onApprove && (
             <button
               onClick={onApprove}
@@ -173,7 +212,7 @@ export default function RecommendationCard({
             </button>
           )}
         </div>
-      ) : isRecommender && !editing ? (
+      ) : isOwner && !editing ? (
         <button
           onClick={() => setEditing(true)}
           title="Edit Recommendation"
