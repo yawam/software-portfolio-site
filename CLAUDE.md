@@ -16,7 +16,7 @@ npx prisma generate       # Regenerate Prisma client after schema changes
 
 ## Architecture
 
-**Stack:** Next.js 14 (App Router) + TypeScript + Tailwind CSS + Prisma + PostgreSQL (Render)
+**Stack:** Next.js 14 (App Router) + TypeScript + Tailwind CSS + Prisma + PostgreSQL (Supabase, accessed only through Prisma)
 
 **Authentication:** NextAuth with Google OAuth. Admin access is email-gated — `src/lib/authOptions.ts` checks if the logged-in email exists in the `Admin` table via `isAdmin()`.
 
@@ -37,6 +37,8 @@ npx prisma generate       # Regenerate Prisma client after schema changes
 
 ## Key Patterns
 
+- **Database:** a daily Vercel cron (`vercel.json`) calls `/api/test-db` so the free Supabase project doesn't pause from inactivity. Don't enable Supabase's Data API or add `NEXT_PUBLIC_SUPABASE_*` keys; all access goes through Prisma on the server.
+
 - **Email:** sent only from server code via `src/lib/email.ts` (Resend). Never add a public API route that sends email with caller-supplied recipients or content; escape user text with `escapeHtml`.
 - **Privacy:** never pass `recommender_email` (or other emails) into client component props; compute flags like `isOwner` on the server.
 
@@ -50,7 +52,8 @@ npx prisma generate       # Regenerate Prisma client after schema changes
 
 Required in `.env`:
 ```
-DATABASE_URL          # PostgreSQL connection string
+DATABASE_URL          # Supabase transaction pooler (port 6543); MUST end with ?pgbouncer=true&connection_limit=1
+DIRECT_URL            # Supabase session pooler (port 5432); used by prisma db push / migrations
 GOOGLE_CLIENT_ID      # Google OAuth
 GOOGLE_CLIENT_SECRET
 NEXTAUTH_URL          # e.g. http://localhost:3000
